@@ -21,6 +21,15 @@
 
 仅使用原生高刷或内存管理时，无需导入帧生成组件。两个版本的「自动混合」内存方案均可使用原生渲染器。满足启动参数、分页文件和资源条件时，启动器按预检结果选择 4、5 或 6 GiB 的 Java 堆上限。「内存不足保护」默认值为 300 MiB，可在「性能」页修改。
 
+## 0.98a 的 Fast Rendering 与 Mikohime
+
+1. 将 [Fast Rendering 0.9.5](https://github.com/Halke1986/starsector-render/releases/tag/v0.9.5) 的 7 个文件放入 starsector-core，确保 fr.jar 与 fr.agent.jar 出自同一版本。
+2. 如需试用 Java 28，将 [Temurin 28+13 EA](https://github.com/adoptium/temurin28-binaries/releases/tag/jdk-28%2B13-ea-beta) 的 Windows x64 JDK 文件夹和 [Mikohime 配置器 0.8.1](https://github.com/GaiusCassiusL/Starsector_Mikohime-Unofficial-Java28-Configurator/releases/tag/v0.8.1) 解压到游戏根目录。JDK 目录名以 jdk-28 开头。运行 Configure_Me.cmd，选择 Java 28、推荐内存、开启 Fast Rendering、关闭大页、Prepatcher 和额外的资源缓存代理，日志选择 Reduced 或 Full。
+3. 在 StarFG 启动器顶部选择对应的 jdk-28 目录，并在「性能」中开启 Fast Rendering。使用独立配套环境时，原有的「Mikohime 28 EA」入口继续使用独立目录内的渲染器。
+4. [VramOptimizer](https://github.com/DeCEll-1/VramOptimizer/releases) 由游戏模组列表启用。调整内容模组后先检查能否进入主菜单，再关闭游戏，用对应版本的 DDSCreator 处理贴图。更换版本时请按作者说明处理缓存。
+
+已安装 1.2.0 的 0.98a 玩家可下载同名修订包并重新运行安装程序。保留游戏目录中的原有配置。本次 0.985a 安装包未变更。
+
 ## 战斗帧生成
 
 按显卡选择对应的官方组件，下载完整 ZIP 后通过「诊断 → 导入图形组件」导入。组件需单独获取，使用前请阅读相应许可。
