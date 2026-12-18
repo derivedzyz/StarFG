@@ -1,0 +1,36 @@
+# StarFG
+
+《远行星号》Windows x64 显示与渲染扩展。支持高刷新率、分场景限帧、战斗帧生成和 Java 堆内存管理。
+
+## 下载 1.2.0
+
+按游戏版本选择一个安装包，完整解压后使用。GitHub 自动生成的 Source code 压缩包只含仓库文档。
+
+| 游戏版本 | 安装包 |
+| --- | --- |
+| 0.98a 系列 | [StarFG-1.2.0-0.98a.zip](https://github.com/derivedzyz/StarFG/releases/download/v1.2.0/StarFG-1.2.0-0.98a.zip) |
+| 0.985a 系列（含 0.98.5a） | [StarFG-1.2.0-0.985a.zip](https://github.com/derivedzyz/StarFG/releases/download/v1.2.0/StarFG-1.2.0-0.985a.zip) |
+
+[版本更新说明](CHANGELOG.md) · [SHA-256 校验值](SHA256SUMS.txt) · [中文论坛原帖](https://www.fossic.org/thread-22345-1-1.html)
+
+## 安装与升级
+
+1. 退出游戏和启动器，将安装包解压到独立目录。
+2. 运行 StarFG120 目录中的「安装到游戏目录.cmd」，选择包含 starsector.exe 和 starsector-core 的游戏根目录。从 1.1.1 升级时保留原目录并迁移有效配置。
+3. 打开游戏根目录中的 StarFG 快捷方式，选择「保存并启动」。无需在游戏模组列表中勾选。
+
+仅使用原生高刷或内存管理时，无需导入帧生成组件。两个版本的「自动混合」内存方案均可使用原生渲染器。满足启动参数、分页文件和资源条件时，启动器按预检结果选择 4、5 或 6 GiB 的 Java 堆上限。「内存不足保护」默认值为 300 MiB，可在「性能」页修改。
+
+## 战斗帧生成
+
+按显卡选择对应的官方组件，下载完整 ZIP 后通过「诊断 → 导入图形组件」导入。组件需单独获取，使用前请阅读相应许可。
+
+- [NVIDIA Streamline 2.14.16](https://github.com/NVIDIA-RTX/Streamline/releases/tag/v2.14.16)
+- [AMD FSR SDK 2.4.0](https://gpuopen.com/amd-fsr-sdk/)
+- [Intel XeSS SDK 3.0.2](https://github.com/intel/xess/releases/tag/v3.0.2)
+
+默认按 Ctrl + F7 查看监控，Ctrl + F8 打开战斗设置，Ctrl + F9 切换帧生成，Ctrl + F10 切换倍率。帧生成不会加快战斗模拟。
+
+## 反馈
+
+请在 [Issues](https://github.com/derivedzyz/StarFG/issues) 中说明游戏版本、Java 环境、显卡型号、相关模组及复现步骤。可附上启动器导出的脱敏故障报告，请勿公开个人路径和存档。
