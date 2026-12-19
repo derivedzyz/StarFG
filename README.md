@@ -2,16 +2,26 @@
 
 《远行星号》Windows x64 显示与渲染扩展。支持高刷新率、分场景限帧、战斗帧生成和 Java 堆内存管理。
 
-## 下载 1.2.0
+## 下载 1.2.1
 
 按游戏版本选择一个安装包，完整解压后使用。GitHub 自动生成的 Source code 压缩包只含仓库文档。
 
 | 游戏版本 | 安装包 |
 | --- | --- |
-| 0.98a 系列 | [StarFG-1.2.0-0.98a.zip](https://github.com/derivedzyz/StarFG/releases/download/v1.2.0/StarFG-1.2.0-0.98a.zip) |
-| 0.985a 系列（含 0.98.5a） | [StarFG-1.2.0-0.985a.zip](https://github.com/derivedzyz/StarFG/releases/download/v1.2.0/StarFG-1.2.0-0.985a.zip) |
+| 0.98a 系列 | [StarFG-1.2.1-0.98a.zip](https://github.com/derivedzyz/StarFG/releases/download/v1.2.1/StarFG-1.2.1-0.98a.zip) |
+| 0.985a 系列（含 0.98.5a） | [StarFG-1.2.1-0.985a.zip](https://github.com/derivedzyz/StarFG/releases/download/v1.2.1/StarFG-1.2.1-0.985a.zip) |
 
 [版本更新说明](CHANGELOG.md) · [SHA-256 校验值](SHA256SUMS.txt) · [中文论坛原帖](https://www.fossic.org/thread-22345-1-1.html)
+
+## StarFG 1.2.1 更新说明
+
+适用于远行星号 0.98a 和 0.985a。请按游戏版本下载对应的安装包，退出游戏和启动器后运行「安装到游戏目录.cmd」。沿用 StarFG120 安装目录，保留原有配置。
+
+- 「图形」页新增 DLSS 版本选择，提供 DLSS 4.5、4、3 和 2，默认使用 DLSS 4.5。启动和兼容性检查时，根据显卡驱动返回的能力，在所选大版本内优先匹配较新的可用组件。DLSS 2 仅支持画面重建。
+- 修复启用 NVIDIA 帧生成时，StarFG 可能将原版 LWJGL 误判为渲染接口不匹配的问题。对未知接口仍保留原生渲染。
+- 修复部分环境下兼容性检查结果读取不完整的问题。报告仅列出本次发现的问题，未发现时显示「无兼容性问题」。
+
+首次使用 NVIDIA 功能需在「诊断」页导入 Streamline 2.14.16 官方压缩包。其他组件经确认后按需下载并校验。
 
 ## 安装与升级
 
@@ -27,8 +37,6 @@
 2. 如需试用 Java 28，将 [Temurin 28+13 EA](https://github.com/adoptium/temurin28-binaries/releases/tag/jdk-28%2B13-ea-beta) 的 Windows x64 JDK 文件夹和 [Mikohime 配置器 0.8.1](https://github.com/GaiusCassiusL/Starsector_Mikohime-Unofficial-Java28-Configurator/releases/tag/v0.8.1) 解压到游戏根目录。JDK 目录名以 jdk-28 开头。运行 Configure_Me.cmd，选择 Java 28、推荐内存、开启 Fast Rendering、关闭大页、Prepatcher 和额外的资源缓存代理，日志选择 Reduced 或 Full。
 3. 在 StarFG 启动器顶部选择对应的 jdk-28 目录，并在「性能」中开启 Fast Rendering。使用独立配套环境时，原有的「Mikohime 28 EA」入口继续使用独立目录内的渲染器。
 4. [VramOptimizer](https://github.com/DeCEll-1/VramOptimizer/releases) 由游戏模组列表启用。调整内容模组后先检查能否进入主菜单，再关闭游戏，用对应版本的 DDSCreator 处理贴图。更换版本时请按作者说明处理缓存。
-
-已安装 1.2.0 的 0.98a 玩家可下载同名修订包并重新运行安装程序。保留游戏目录中的原有配置。本次 0.985a 安装包未变更。
 
 ## 战斗帧生成
 
