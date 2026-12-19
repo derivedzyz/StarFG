@@ -2,16 +2,26 @@
 
 《远行星号》Windows x64 显示与渲染扩展。支持高刷新率、分场景限帧、战斗帧生成和 Java 堆内存管理。
 
-## 下载 1.2.1
+## 下载 1.2.2
 
 按游戏版本选择一个安装包，完整解压后使用。GitHub 自动生成的 Source code 压缩包只含仓库文档。
 
 | 游戏版本 | 安装包 |
 | --- | --- |
-| 0.98a 系列 | [StarFG-1.2.1-0.98a.zip](https://github.com/derivedzyz/StarFG/releases/download/v1.2.1/StarFG-1.2.1-0.98a.zip) |
-| 0.985a 系列（含 0.98.5a） | [StarFG-1.2.1-0.985a.zip](https://github.com/derivedzyz/StarFG/releases/download/v1.2.1/StarFG-1.2.1-0.985a.zip) |
+| 0.98a 系列 | [StarFG-1.2.2-0.98a.zip](https://github.com/derivedzyz/StarFG/releases/download/v1.2.2/StarFG-1.2.2-0.98a.zip) |
+| 0.985a 系列（含 0.98.5a） | [StarFG-1.2.2-0.985a.zip](https://github.com/derivedzyz/StarFG/releases/download/v1.2.2/StarFG-1.2.2-0.985a.zip) |
 
 [版本更新说明](CHANGELOG.md) · [SHA-256 校验值](SHA256SUMS.txt) · [中文论坛原帖](https://www.fossic.org/thread-22345-1-1.html)
+
+## StarFG 1.2.2 更新说明
+
+适用于远行星号 0.98a 和 0.985a。
+
+- 启动器新增自动更新。首次升级至 1.2.2 需手动安装。此后打开 StarFG 时自动检查正式版，仅检测到新版本时弹出更新进度。直连 GitHub 失败时自动尝试 gh-proxy.org，无需配置本机代理。两条通道均不可用时仍可启动当前版本。
+- 更新前验证发布签名、安装包 SHA-256 和游戏版本。安装时备份被替换的文件，保留原有设置和已导入的图形组件。
+- 启动器根据已导入的图形组件和驱动检测结果显示可用后端及帧生成倍率。更换后端后，超出当前能力的倍率会自动调整。
+- 延迟控制随所选后端切换。NVIDIA 帧生成提供 Reflex 和 Reflex + Boost。使用 FSR 时，支持 Anti-Lag 2 的 AMD 显卡在驱动初始化成功后自动启用该功能。XeSS 帧生成使用 XeLL。其他后端不再显示 Reflex 选项。
+- 修正 FSR 插帧调度计数和 XeSS 缓冲区重建后的自检计数。FSR 调度次数不代表显示器实际呈现的帧数。
 
 ## StarFG 1.2.1 更新说明
 
