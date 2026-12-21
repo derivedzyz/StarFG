@@ -2,41 +2,46 @@
 
 《远行星号》Windows x64 显示与渲染扩展。支持高刷新率、分场景限帧、战斗帧生成和 Java 堆内存管理。
 
-## 下载 1.2.2
+## 下载 1.2.3
 
 按游戏版本选择一个安装包，完整解压后使用。GitHub 自动生成的 Source code 压缩包只含仓库文档。
 
 | 游戏版本 | 安装包 |
 | --- | --- |
-| 0.98a 系列 | [StarFG-1.2.2-0.98a.zip](https://github.com/derivedzyz/StarFG/releases/download/v1.2.2/StarFG-1.2.2-0.98a.zip) |
-| 0.985a 系列（含 0.98.5a） | [StarFG-1.2.2-0.985a.zip](https://github.com/derivedzyz/StarFG/releases/download/v1.2.2/StarFG-1.2.2-0.985a.zip) |
+| 0.98a 系列 | [StarFG-1.2.3-0.98a.zip](https://github.com/derivedzyz/StarFG/releases/download/v1.2.3/StarFG-1.2.3-0.98a.zip) |
+| 0.985a 系列（含 0.98.5a） | [StarFG-1.2.3-0.985a.zip](https://github.com/derivedzyz/StarFG/releases/download/v1.2.3/StarFG-1.2.3-0.985a.zip) |
 
 [版本更新说明](CHANGELOG.md) · [SHA-256 校验值](SHA256SUMS.txt) · [中文论坛原帖](https://www.fossic.org/thread-22345-1-1.html)
 
-## StarFG 1.2.2 更新说明
+## StarFG 1.2.3 更新说明
 
-适用于远行星号 0.98a 和 0.985a。
+适用于《远行星号》0.98a 和 0.985a，Windows x64。两个游戏版本分别提供安装包。
 
-- 启动器新增自动更新。首次升级至 1.2.2 需手动安装。此后打开 StarFG 时自动检查正式版，仅检测到新版本时弹出更新进度。直连 GitHub 失败时自动尝试 gh-proxy.org，无需配置本机代理。两条通道均不可用时仍可启动当前版本。
-- 更新前验证发布签名、安装包 SHA-256 和游戏版本。安装时备份被替换的文件，保留原有设置和已导入的图形组件。
-- 启动器根据已导入的图形组件和驱动检测结果显示可用后端及帧生成倍率。更换后端后，超出当前能力的倍率会自动调整。
-- 延迟控制随所选后端切换。NVIDIA 帧生成提供 Reflex 和 Reflex + Boost。使用 FSR 时，支持 Anti-Lag 2 的 AMD 显卡在驱动检测通过后默认启用，玩家可在「图形」页关闭或重新开启 Anti-Lag 2，并随配置方案保存。XeSS 帧生成使用 XeLL。其他后端不再显示 Reflex 选项。
-- 修正 FSR 插帧调度计数和 XeSS 缓冲区重建后的自检计数。FSR 调度次数不代表显示器实际呈现的帧数。
+### 战斗帧生成与帧率显示
 
-## StarFG 1.2.1 更新说明
+- 更新 NVIDIA DLSS 帧生成的输入数据。按 14 个战斗绘制阶段逐像素记录图层变化，结合视口、舰体、武器、护盾和光束的运动计算相对深度与运动矢量，并分开提交界面绘制前的场景和最终画面。
+- 新增对 12 组引擎粒子的追踪。记录位置、大小和旋转变化，每帧最多追踪 3072 个粒子。暂停、切换战术地图、窗口重建或镜头跳变后重置历史数据。
+- 游戏自带的战斗帧率计数器在确认帧生成生效且取得有效显示统计后，以 `FPS:240 FG` 的形式显示包含生成帧的实测帧率。Idle 沿用游戏原有统计。暂停、失焦或统计不可用时恢复原生读数。
 
-适用于远行星号 0.98a 和 0.985a。请按游戏版本下载对应的安装包，退出游戏和启动器后运行「安装到游戏目录.cmd」。沿用 StarFG120 安装目录，保留原有配置。
+### 渲染器与模组兼容性
 
-- 战斗、星域和主菜单的帧率上限新增「无限制」。该选项解除游戏侧的帧率限制，实际帧率仍受垂直同步、驱动设置、节能策略和硬件性能影响。
-- 0.98a 和 0.985a 均新增 SSOptimizer Standalone 0.3.0 战斗帧生成支持。请另行安装 SSOptimizer，在 StarFG 启动器中选择「SSO + 补帧」。该模式使用 SSOptimizer 自带的 Java 25 和内存设置，并在独立配置中关闭渲染线程分离，避免因渲染线程不匹配而退回原生画面。请勿同时启用 Fast Rendering。
-- 已在 0.98a 和 0.985a 的原版战斗中使用 RTX 5060 Laptop 和 DLSS 4.5 的 4 倍设置验证帧生成。尚未验证全部模组组合。
-- 「图形」页新增 DLSS 版本选择，提供 DLSS 4.5、4、3 和 2，默认使用 DLSS 4.5。启动和兼容性检查时，根据显卡驱动返回的能力，在所选大版本内优先匹配较新的可用组件。DLSS 2 仅支持画面重建。
-- 修复启用 NVIDIA 帧生成时，StarFG 可能将原版 LWJGL 误判为渲染接口不匹配的问题。对未知接口仍保留原生渲染。
-- 修复部分环境下兼容性检查结果读取不完整的问题。报告仅列出本次发现的问题，未发现时显示「无兼容性问题」。
+- 两个游戏版本均支持原版渲染、Fast Rendering 1.0.10 和 SSOptimizer Standalone 0.3.0。三种渲染方式请任选其一。
+- 选择「SSO + 补帧」时，若检测到已适配的 VramOptimizer 1.0.48，本次启动暂停 DDS 贴图替换，使用原始贴图，保留既有缓存，以规避贴图初始化时的 VarHandle 异常。
+- 对已匹配的 QoLPack 舰船方向指示器绘制代码补齐 OpenGL 属性保存操作。修正 0.98a 战斗界面特定分支的绘制结束调用。以上调整仅在游戏运行期间生效。
+
+### 使用范围
+
+逐像素分层需要 OpenGL 4.5 及以上，会增加显存占用和 GPU 开销。相对深度反映二维绘制顺序，同层遮挡、透明叠加及自定义特效仍可能出现误差。开发阶段已在 RTX 5060 Laptop GPU 上对两个游戏版本的三种渲染方式进行战斗测试，结果仅覆盖所测环境。
+
+## 图形设置
+
+启动器根据已导入的组件和驱动检测结果显示可用的后端及倍率。NVIDIA 提供 Reflex 和 Reflex + Boost。使用 FSR 时，支持 Anti-Lag 2 的 AMD 显卡在检测通过后默认开启此功能，可在「图形」页更改。XeSS 帧生成使用 XeLL。
 
 首次使用 NVIDIA 功能需在「诊断」页导入 Streamline 2.14.16 官方压缩包。其他组件经确认后按需下载并校验。
 
 ## 安装与升级
+
+已安装 1.2.2 的玩家可在退出游戏后打开游戏目录中的 StarFG 启动器，联网自动更新。手动安装或升级请按以下步骤操作。
 
 1. 退出游戏和启动器，将安装包解压到独立目录。
 2. 运行 StarFG120 目录中的「安装到游戏目录.cmd」，选择包含 starsector.exe 和 starsector-core 的游戏根目录。从 1.1.1 升级时保留原目录并迁移有效配置。
@@ -44,12 +49,17 @@
 
 仅使用原生高刷或内存管理时，无需导入帧生成组件。两个版本的「自动混合」内存方案均可使用原生渲染器。满足启动参数、分页文件和资源条件时，启动器按预检结果选择 4、5 或 6 GiB 的 Java 堆上限。「内存不足保护」默认值为 300 MiB，可在「性能」页修改。
 
-## 0.98a 的 Fast Rendering 与 Mikohime
+## 渲染器与可选组件
 
-1. 将 [Fast Rendering 0.9.5](https://github.com/Halke1986/starsector-render/releases/tag/v0.9.5) 的 7 个文件放入 starsector-core，确保 fr.jar 与 fr.agent.jar 出自同一版本。
-2. 如需试用 Java 28，将 [Temurin 28+13 EA](https://github.com/adoptium/temurin28-binaries/releases/tag/jdk-28%2B13-ea-beta) 的 Windows x64 JDK 文件夹和 [Mikohime 配置器 0.8.1](https://github.com/GaiusCassiusL/Starsector_Mikohime-Unofficial-Java28-Configurator/releases/tag/v0.8.1) 解压到游戏根目录。JDK 目录名以 jdk-28 开头。运行 Configure_Me.cmd，选择 Java 28、推荐内存、开启 Fast Rendering、关闭大页、Prepatcher 和额外的资源缓存代理，日志选择 Reduced 或 Full。
-3. 在 StarFG 启动器顶部选择对应的 jdk-28 目录，并在「性能」中开启 Fast Rendering。使用独立配套环境时，原有的「Mikohime 28 EA」入口继续使用独立目录内的渲染器。
-4. [VramOptimizer](https://github.com/DeCEll-1/VramOptimizer/releases) 由游戏模组列表启用。调整内容模组后先检查能否进入主菜单，再关闭游戏，用对应版本的 DDSCreator 处理贴图。更换版本时请按作者说明处理缓存。
+- 原版渲染可在常规启动中关闭 Fast Rendering。
+- 使用 [Fast Rendering](https://github.com/Halke1986/starsector-render/releases) 时，选用 1.0.10，将官方压缩包内的 6 个文件放入 starsector-core。请先备份并移走旧版 fr.agent.jar，1.0.10 只需 fr.jar。0.985a 的适配已在 RC10 上验证。
+- 使用 SSOptimizer Standalone 0.3.0 时，另行安装该组件，在启动器中选择「SSO + 补帧」。此模式使用 SSO 自带的 Java 和内存设置，并关闭渲染线程分离。请勿同时启用 Fast Rendering。
+
+### 0.98a 的 Mikohime 与贴图优化
+
+1. 如需试用 Java 28，将 [Temurin 28+13 EA](https://github.com/adoptium/temurin28-binaries/releases/tag/jdk-28%2B13-ea-beta) 的 Windows x64 JDK 文件夹和 [Mikohime 配置器 0.8.1](https://github.com/GaiusCassiusL/Starsector_Mikohime-Unofficial-Java28-Configurator/releases/tag/v0.8.1) 解压到游戏根目录。JDK 目录名以 jdk-28 开头。运行 Configure_Me.cmd，选择 Java 28、推荐内存、开启 Fast Rendering、关闭大页、Prepatcher 和额外的资源缓存代理，日志选择 Reduced 或 Full。
+2. 在 StarFG 启动器顶部选择对应的 jdk-28 目录，并在「性能」中开启 Fast Rendering。使用独立配套环境时，原有的「Mikohime 28 EA」入口继续使用独立目录内的渲染器。
+3. [VramOptimizer](https://github.com/DeCEll-1/VramOptimizer/releases) 由游戏模组列表启用。调整内容模组后先检查能否进入主菜单，再关闭游戏，用对应版本的 DDSCreator 处理贴图。更换版本时请按作者说明处理缓存。
 
 ## 战斗帧生成
 
