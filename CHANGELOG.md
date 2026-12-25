@@ -1,3 +1,7 @@
+# starfg-ssoptimizer 0.1.1 更新说明
+
+取消了对 SSO 版本号的限制。只要 SSO 的扩展接口和加载机制没有重大变化，预计后续版本仍可继续使用本扩展。
+
 # StarFG 1.2.5 更新说明
 
 适用于 Windows x64、0.98a 和 0.985a。独立版使用原版渲染或 [Fast Rendering 1.0.10](https://fractalsoftworks.com/forum/index.php?topic=33870.0)。

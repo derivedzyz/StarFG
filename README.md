@@ -11,7 +11,7 @@
 | 0.98a 系列 | [StarFG-1.2.5-0.98a.zip](https://github.com/derivedzyz/StarFG/releases/download/v1.2.5/StarFG-1.2.5-0.98a.zip) |
 | 0.985a 系列（含 0.98.5a） | [StarFG-1.2.5-0.985a.zip](https://github.com/derivedzyz/StarFG/releases/download/v1.2.5/StarFG-1.2.5-0.985a.zip) |
 
-[SSO 专用扩展 0.1.0 下载](https://github.com/derivedzyz/StarFG/releases/tag/ssoptimizer-v0.1.0) · [版本更新说明](CHANGELOG.md) · [SHA-256 校验值](SHA256SUMS.txt) · [中文论坛原帖](https://www.fossic.org/thread-22345-1-1.html)
+[SSO 专用扩展 0.1.1 下载](https://github.com/derivedzyz/StarFG/releases/tag/ssoptimizer-v0.1.1) · [版本更新说明](CHANGELOG.md) · [SHA-256 校验值](SHA256SUMS.txt) · [中文论坛原帖](https://www.fossic.org/thread-22345-1-1.html)
 
 ## 独立版 1.2.5 更新说明
 
@@ -20,16 +20,20 @@
 - 相对 1.2.4，帧生成从战斗扩展到加载画面、主菜单和战役星图。场景切换时重置帧历史，战斗保留分层采集和运动追踪。
 - 触发内存保护后暂停帧生成并释放相关图形资源。游戏返回前台且资源余量持续稳定后，自动重试原倍率。手动关闭后不会自动开启。实际内存耗尽仍可能导致游戏退出。
 - 调整 DLSS 初始化与共享纹理分配，修正最小化、切回游戏和长暂停后重建画面时的窗口尺寸判断，减少重复分配和显示统计中断。
-- 原「SSO + 补帧」入口改为单独的 [starfg-ssoptimizer 0.1.0](https://github.com/derivedzyz/StarFG/releases/tag/ssoptimizer-v0.1.0)。使用 SSO 的玩家请另行安装扩展，独立版自动更新不会代装该扩展。
+- 原「SSO + 补帧」入口改为单独的 [starfg-ssoptimizer 0.1.1](https://github.com/derivedzyz/StarFG/releases/tag/ssoptimizer-v0.1.1)。使用 SSO 的玩家请另行安装扩展，独立版自动更新不会代装该扩展。
 
-## starfg-ssoptimizer 0.1.0
+## starfg-ssoptimizer 0.1.1
 
-适用于 Windows x64、SSOptimizer 0.4.1 和《远行星号》0.98a、0.985a。两个游戏版本共用一个压缩包。
+取消了对 SSO 版本号的限制。只要 SSO 的扩展接口和加载机制没有重大变化，预计后续版本仍可继续使用本扩展。
+
+**SSO 版必装前置为 LunaLib，请同时安装并启用其依赖 LazyLib。**
+
+适用于 Windows x64、SSOptimizer 和《远行星号》0.98a、0.985a。两个游戏版本共用一个压缩包。
 
 - 从 [SSOptimizer 作者发布帖](https://www.fossic.org/thread-22112-1-1.html) 安装 SSO 后，关闭游戏，将扩展包中的 `ssoptimizer` 文件夹合并到游戏根目录。已有同名配置请先备份。
 - 在 `ssoptimizer/StarFG` 运行「导入图形组件.cmd」，选择对应厂商的官方 ZIP。NVIDIA 默认使用 DLSS 4.5，其他档位需另备匹配组件。
 - 使用 `launch-ssoptimizer.bat` 或 `ssoptimizer/Launch.cmd` 启动。保留 SSO 的线程分离、帧率及 JVM 配置。请勿叠加独立版启动器或 Fast Rendering。
-- 启用 LazyLib 和 LunaLib 后，在「模组设置 → starfg-ssoptimizer」调整帧生成、倍率、画面重建和低延迟选项。也可编辑 `ssoptimizer/StarFG/StarFG.properties` 后重启游戏。
+- 在「模组设置 → starfg-ssoptimizer」调整帧生成、倍率、画面重建和低延迟选项。也可编辑 `ssoptimizer/StarFG/StarFG.properties` 后重启游戏。
 - 支持 DLSS、FSR、XeSS，具体选项由显卡、驱动与已导入组件决定。针对默认 ZGC 环境优化加载与读档时的内存检查。触发内存保护时暂停帧生成，余量稳定后自动重试。
 - 停用时退出游戏，将 `starfg-ssoptimizer.jar` 移出 `ssoptimizer/mods`。保留 SSO 自带的其他文件。
 
