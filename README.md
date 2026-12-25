@@ -1,27 +1,37 @@
 # StarFG
 
-《远行星号》Windows x64 显示与渲染扩展。支持高刷新率、分场景限帧、战斗帧生成和 Java 堆内存管理。
+《远行星号》Windows x64 显示与渲染扩展。支持高刷新率、分场景限帧、全局帧生成和 Java 堆内存管理。
 
-## 下载 1.2.4
+## 下载 1.2.5
 
 按游戏版本选择一个安装包，完整解压后使用。GitHub 自动生成的 Source code 压缩包只含仓库文档。
 
 | 游戏版本 | 安装包 |
 | --- | --- |
-| 0.98a 系列 | [StarFG-1.2.4-0.98a.zip](https://github.com/derivedzyz/StarFG/releases/download/v1.2.4/StarFG-1.2.4-0.98a.zip) |
-| 0.985a 系列（含 0.98.5a） | [StarFG-1.2.4-0.985a.zip](https://github.com/derivedzyz/StarFG/releases/download/v1.2.4/StarFG-1.2.4-0.985a.zip) |
+| 0.98a 系列 | [StarFG-1.2.5-0.98a.zip](https://github.com/derivedzyz/StarFG/releases/download/v1.2.5/StarFG-1.2.5-0.98a.zip) |
+| 0.985a 系列（含 0.98.5a） | [StarFG-1.2.5-0.985a.zip](https://github.com/derivedzyz/StarFG/releases/download/v1.2.5/StarFG-1.2.5-0.985a.zip) |
 
-[版本更新说明](CHANGELOG.md) · [SHA-256 校验值](SHA256SUMS.txt) · [中文论坛原帖](https://www.fossic.org/thread-22345-1-1.html)
+[SSO 专用扩展 0.1.0 下载](https://github.com/derivedzyz/StarFG/releases/tag/ssoptimizer-v0.1.0) · [版本更新说明](CHANGELOG.md) · [SHA-256 校验值](SHA256SUMS.txt) · [中文论坛原帖](https://www.fossic.org/thread-22345-1-1.html)
 
-## StarFG 1.2.4 更新说明
+## 独立版 1.2.5 更新说明
 
-适用于《远行星号》0.98a 和 0.985a，Windows x64。
+适用于 Windows x64、0.98a 和 0.985a。独立版使用原版渲染或 [Fast Rendering 1.0.10](https://fractalsoftworks.com/forum/index.php?topic=33870.0)。
 
-- 修复 SSOptimizer 全屏启动时战斗视口比例异常，导致帧生成无法正常输出的问题。
-- 修复部分全屏环境下帧生成已生效，游戏自带计数器仍显示原生帧率的问题。取得有效的显示统计后，计数器显示实测帧率和 FG 标记，保留原有 Idle 数值。暂停、窗口失焦或统计不可用时恢复原生读数。
-- 修复 SSOptimizer 批量绘制与舰船尾迹粒子的 OpenGL 状态冲突，保留烟雾与发光尾迹各自的混合方式。
-- 调整 NVIDIA 帧生成运行中的缓冲区管理，避免因调整并行处理帧数而重建显示链，降低补帧中断风险。
-- 在系统有可用分页文件时，启动 NVIDIA 帧生成前一并检查设备初始化与图像缓冲区所需的内存余量，减少内存不足时的重复初始化。原有内存保护设置保持不变。
+- 相对 1.2.4，帧生成从战斗扩展到加载画面、主菜单和战役星图。场景切换时重置帧历史，战斗保留分层采集和运动追踪。
+- 触发内存保护后暂停帧生成并释放相关图形资源。游戏返回前台且资源余量持续稳定后，自动重试原倍率。手动关闭后不会自动开启。实际内存耗尽仍可能导致游戏退出。
+- 调整 DLSS 初始化与共享纹理分配，修正最小化、切回游戏和长暂停后重建画面时的窗口尺寸判断，减少重复分配和显示统计中断。
+- 原「SSO + 补帧」入口改为单独的 [starfg-ssoptimizer 0.1.0](https://github.com/derivedzyz/StarFG/releases/tag/ssoptimizer-v0.1.0)。使用 SSO 的玩家请另行安装扩展，独立版自动更新不会代装该扩展。
+
+## starfg-ssoptimizer 0.1.0
+
+适用于 Windows x64、SSOptimizer 0.4.1 和《远行星号》0.98a、0.985a。两个游戏版本共用一个压缩包。
+
+- 从 [SSOptimizer 作者发布帖](https://www.fossic.org/thread-22112-1-1.html) 安装 SSO 后，关闭游戏，将扩展包中的 `ssoptimizer` 文件夹合并到游戏根目录。已有同名配置请先备份。
+- 在 `ssoptimizer/StarFG` 运行「导入图形组件.cmd」，选择对应厂商的官方 ZIP。NVIDIA 默认使用 DLSS 4.5，其他档位需另备匹配组件。
+- 使用 `launch-ssoptimizer.bat` 或 `ssoptimizer/Launch.cmd` 启动。保留 SSO 的线程分离、帧率及 JVM 配置。请勿叠加独立版启动器或 Fast Rendering。
+- 启用 LazyLib 和 LunaLib 后，在「模组设置 → starfg-ssoptimizer」调整帧生成、倍率、画面重建和低延迟选项。也可编辑 `ssoptimizer/StarFG/StarFG.properties` 后重启游戏。
+- 支持 DLSS、FSR、XeSS，具体选项由显卡、驱动与已导入组件决定。针对默认 ZGC 环境优化加载与读档时的内存检查。触发内存保护时暂停帧生成，余量稳定后自动重试。
+- 停用时退出游戏，将 `starfg-ssoptimizer.jar` 移出 `ssoptimizer/mods`。保留 SSO 自带的其他文件。
 
 ## 战斗帧生成与帧率显示
 
@@ -29,25 +39,15 @@
 - 追踪 12 组引擎粒子。记录位置、大小和旋转变化，每帧最多追踪 3072 个粒子。暂停、切换战术地图、窗口重建或镜头跳变后重置历史数据。
 - 游戏自带的战斗帧率计数器在确认帧生成生效且取得有效显示统计后，以 `FPS:240 FG` 的形式显示包含生成帧的实测帧率。Idle 沿用游戏原有统计。暂停、失焦或统计不可用时恢复原生读数。
 
-### 渲染器与模组兼容性
-
-- 两个游戏版本均支持原版渲染、Fast Rendering 1.0.10 和 SSOptimizer Standalone 0.3.0。三种渲染方式请任选其一。
-- 选择「SSO + 补帧」时，若检测到已适配的 VramOptimizer 1.0.48，本次启动暂停 DDS 贴图替换，使用原始贴图，保留既有缓存，以规避贴图初始化时的 VarHandle 异常。
-- 对已匹配的 QoLPack 舰船方向指示器绘制代码补齐 OpenGL 属性保存操作。修正 0.98a 战斗界面特定分支的绘制结束调用。以上调整仅在游戏运行期间生效。
-
-### 使用范围
-
-逐像素分层需要 OpenGL 4.5 及以上，会增加显存占用和 GPU 开销。相对深度反映二维绘制顺序，同层遮挡、透明叠加及自定义特效仍可能出现误差。开发阶段已在 RTX 5060 Laptop GPU 上对两个游戏版本的三种渲染方式进行战斗测试，结果仅覆盖所测环境。
-
 ## 图形设置
 
 启动器根据已导入的组件和驱动检测结果显示可用的后端及倍率。NVIDIA 提供 Reflex 和 Reflex + Boost。使用 FSR 时，支持 Anti-Lag 2 的 AMD 显卡在检测通过后默认开启此功能，可在「图形」页更改。XeSS 帧生成使用 XeLL。
 
 首次使用 NVIDIA 功能需在「诊断」页导入 Streamline 2.14.16 官方压缩包。其他组件经确认后按需下载并校验。
 
-## 安装与升级
+## 独立版安装与升级
 
-已安装 1.2.2 或 1.2.3 的玩家可在退出游戏后打开游戏目录中的 StarFG 启动器，联网自动更新。手动安装或升级请按以下步骤操作。
+已安装 1.2.2、1.2.3 或 1.2.4 的玩家可在退出游戏后打开游戏目录中的 StarFG 启动器，联网自动更新。手动安装或升级请按以下步骤操作。
 
 1. 退出游戏和启动器，将安装包解压到独立目录。
 2. 运行 StarFG120 目录中的「安装到游戏目录.cmd」，选择包含 starsector.exe 和 starsector-core 的游戏根目录。从 1.1.1 升级时保留原目录并迁移有效配置。
@@ -59,7 +59,6 @@
 
 - 原版渲染可在常规启动中关闭 Fast Rendering。
 - 使用 [Fast Rendering](https://github.com/Halke1986/starsector-render/releases) 时，选用 1.0.10，将官方压缩包内的 6 个文件放入 starsector-core。请先备份并移走旧版 fr.agent.jar，1.0.10 只需 fr.jar。0.985a 的适配已在 RC10 上验证。
-- 使用 SSOptimizer Standalone 0.3.0 时，另行安装该组件，在启动器中选择「SSO + 补帧」。此模式使用 SSO 自带的 Java 和内存设置，并关闭渲染线程分离。请勿同时启用 Fast Rendering。
 
 ### 0.98a 的 Mikohime 与贴图优化
 
@@ -67,9 +66,9 @@
 2. 在 StarFG 启动器顶部选择对应的 jdk-28 目录，并在「性能」中开启 Fast Rendering。使用独立配套环境时，原有的「Mikohime 28 EA」入口继续使用独立目录内的渲染器。
 3. [VramOptimizer](https://github.com/DeCEll-1/VramOptimizer/releases) 由游戏模组列表启用。调整内容模组后先检查能否进入主菜单，再关闭游戏，用对应版本的 DDSCreator 处理贴图。更换版本时请按作者说明处理缓存。
 
-## 战斗帧生成
+## 官方图形组件
 
-按显卡选择对应的官方组件，下载完整 ZIP 后通过「诊断 → 导入图形组件」导入。组件需单独获取，使用前请阅读相应许可。
+按显卡选择对应的官方组件，下载完整 ZIP 后使用独立版「诊断 → 导入图形组件」或 SSO 扩展的「导入图形组件.cmd」导入。组件需单独获取，使用前请阅读相应许可。
 
 - [NVIDIA Streamline 2.14.16](https://github.com/NVIDIA-RTX/Streamline/releases/tag/v2.14.16)
 - [AMD FSR SDK 2.4.0](https://gpuopen.com/amd-fsr-sdk/)
